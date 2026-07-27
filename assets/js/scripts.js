@@ -56,6 +56,57 @@ $(document).ready(function () {
   });
 });
 
+/* Scroll cue. Opt-in per page: only runs where a .scroll-cue element exists,
+   and only shows it when there is genuinely something below the fold. */
+document.addEventListener("DOMContentLoaded", function () {
+  var cue = document.querySelector(".scroll-cue");
+  if (!cue) return;
+
+  var dismissed = false;
+
+  function dismiss() {
+    if (dismissed) return;
+    dismissed = true;
+    cue.classList.add("is-hidden");
+    window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("resize", refresh);
+  }
+
+  function refresh() {
+    if (dismissed) return;
+    // Already scrolled - the visitor needs no hint. Covers the scroll
+    // position Chrome restores on reload, which lands after DOMContentLoaded.
+    if (window.pageYOffset > 20) {
+      dismiss();
+      return;
+    }
+    var overflow =
+      document.documentElement.scrollHeight - window.innerHeight > 80;
+    cue.classList.toggle("is-visible", overflow);
+  }
+
+  function onScroll() {
+    refresh();
+  }
+
+  cue.addEventListener("click", function () {
+    window.scrollBy({
+      top: Math.round(window.innerHeight * 0.85),
+      left: 0,
+      behavior: "smooth",
+    });
+    dismiss();
+  });
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", refresh);
+  // Re-check after load: images and web fonts change the page height, and
+  // any restored scroll position has settled by then.
+  window.addEventListener("load", refresh);
+
+  refresh();
+});
+
 function openModal(imgSrc) {
   const modal = document.getElementById("imageModal");
   const modalImg = document.getElementById("modalImage");

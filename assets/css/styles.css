@@ -254,3 +254,69 @@ img[src="assets/image/eu.svg"] {
   font-weight: bold;
   cursor: pointer;
 }
+
+/* Scroll cue: hints that the page continues below the fold. Hidden by
+   default; scripts.js reveals it only when the page actually scrolls, and
+   hides it for good on the first scroll. */
+.scroll-cue {
+  display: none;
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 1030;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 18px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  color: #555555;
+  font-family: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 0.4s ease, color 0.3s;
+}
+
+.scroll-cue.is-visible {
+  display: flex;
+}
+
+.scroll-cue.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scroll-cue:hover,
+.scroll-cue:focus {
+  color: #007bff;
+  outline: none;
+}
+
+.scroll-cue i {
+  animation: scroll-cue-bounce 2s ease-in-out infinite;
+}
+
+@keyframes scroll-cue-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue {
+    transition: none;
+  }
+  .scroll-cue i {
+    animation: none;
+  }
+}
